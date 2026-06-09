@@ -803,7 +803,6 @@
 
     /* CTA Section */
     .cta-section {
-      background: var(--green-mid);
       position: relative;
       overflow: hidden;
       padding: 120px 80px;
@@ -811,44 +810,99 @@
       grid-template-columns: 1fr 1fr;
       gap: 80px;
       align-items: center;
-    }
-    .cta-section::before {
-      content: '';
-      position: absolute;
-      top: -150px;
-      right: -150px;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .cta-section::after {
-      content: '';
-      position: absolute;
-      bottom: -100px;
-      left: 10%;
-      width: 350px;
-      height: 350px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(14,26,16,0.5) 0%, transparent 70%);
-      pointer-events: none;
+      min-height: 680px;
     }
     .cta-image {
-      position: relative;
-      height: 480px;
-      overflow: hidden;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
     }
     .cta-image img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
     .cta-image::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(34,56,31,0.4) 0%, transparent 60%);
+      background: linear-gradient(105deg,
+        rgba(8,18,9,0.82) 0%,
+        rgba(14,26,16,0.72) 50%,
+        rgba(14,26,16,0.55) 100%
+      );
+    }
+    .cta-left {
+      position: relative;
+      z-index: 1;
+    }
+    .cta-left .section-title { max-width: 480px; }
+    .cta-left .section-body { margin-bottom: 36px; }
+    /* Golden phone button */
+    .cta-phone-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #c9a96e 0%, #e8c97e 50%, #c9a96e 100%);
+      background-size: 200% 200%;
+      color: #0e1a10;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
+                  box-shadow 0.25s ease,
+                  background-position 0.4s ease;
+      box-shadow: 0 4px 20px rgba(201,169,110,0.25);
+    }
+    .cta-phone-btn:hover {
+      transform: translateY(-3px);
+      background-position: right center;
+      box-shadow:
+        0 0 0 1px rgba(201,169,110,0.6),
+        0 0 18px rgba(201,169,110,0.55),
+        0 0 40px rgba(201,169,110,0.28),
+        0 8px 30px rgba(201,169,110,0.35);
+    }
+    .cta-phone-btn:active { transform: translateY(-1px); }
+    .cta-phone-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: #0e1a10;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .cta-phone-btn .copy-feedback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #a8845a 0%, #c9a96e 100%);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .cta-phone-btn.copied .copy-feedback { opacity: 1; }
+    .cta-right {
+      position: relative;
+      z-index: 1;
+      background: rgba(8, 18, 9, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(201,169,110,0.12);
+      padding: 40px 36px;
     }
     .cta-content { position: relative; z-index: 1; }
     .cta-content .section-title { max-width: 440px; }
@@ -933,6 +987,15 @@
       transition: color 0.25s ease;
     }
     .footer-links a:hover { color: var(--gold-light); }
+    .footer-link-static {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      color: rgba(242,237,230,0.5);
+      transition: color 0.25s ease;
+      cursor: default;
+      display: inline-block;
+    }
+    .footer-link-static:hover { color: var(--gold-light); }
     .footer-contact-item {
       display: flex;
       gap: 12px;
@@ -1383,8 +1446,8 @@
       .home-card { height: 220px; }
       .services-grid { grid-template-columns: 1fr; }
       .testimonials-grid { grid-template-columns: 1fr; }
-      .cta-section { grid-template-columns: 1fr; }
-      .cta-image { height: 300px; }
+      .cta-section { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+      .cta-left .section-title { font-size: clamp(32px, 7vw, 48px); }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
       .hero-content { padding: 0 24px 64px; }
       .process-header { grid-template-columns: 1fr; gap: 24px; }
@@ -1563,7 +1626,6 @@
         <p class="section-eyebrow">Portfolio</p>
         <h2 class="section-title">Featured <em>Residences</em></h2>
       </div>
-      <a href="#contact" class="btn-ghost">View All Projects</a>
     </div>
     <div class="homes-grid">
       <div class="home-card">
@@ -1797,10 +1859,21 @@
     <div class="cta-image">
       <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1600&q=85&fit=crop" alt="Begin your custom home build" />
     </div>
-    <div class="cta-content">
+
+    <!-- Left: heading + phone CTA -->
+    <div class="cta-left">
       <p class="section-eyebrow">Get Started</p>
       <h2 class="section-title">Ready to Build<br>Your Dream <em>Home?</em></h2>
-      <p class="section-body" style="margin-bottom:36px;">Tell us about your project. Our team will reach out within 24 hours to schedule your complimentary consultation.</p>
+      <p class="section-body">Tell us about your project. Our team will reach out within 24 hours to schedule your complimentary consultation.</p>
+      <button class="cta-phone-btn" id="phoneBtn" onclick="copyPhone(this)">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.13 13a19.79 19.79 0 01-3.07-8.67A2 2 0 012.07 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <span class="btn-label">(310) 555-0192</span>
+        <span class="copy-feedback">&#10003; Copied!</span>
+      </button>
+    </div>
+
+    <!-- Right: contact form -->
+    <div class="cta-right">
       <form class="cta-form" onsubmit="return false;">
         <div class="cta-form-row">
           <input type="text" placeholder="First Name" />
@@ -1831,20 +1904,17 @@
         <div class="footer-col-title">Company</div>
         <ul class="footer-links">
           <li><a href="#">About AR Homes</a></li>
-          <li><a href="#">Our Team</a></li>
-          <li><a href="#">Portfolio</a></li>
-          <li><a href="#">Awards</a></li>
-          <li><a href="#">Careers</a></li>
+          <li><a href="#homes">Portfolio</a></li>
         </ul>
       </div>
       <div>
         <div class="footer-col-title">Services</div>
         <ul class="footer-links">
-          <li><a href="#">Custom Construction</a></li>
-          <li><a href="#">Architectural Design</a></li>
-          <li><a href="#">Interior Design</a></li>
-          <li><a href="#">Smart Home</a></li>
-          <li><a href="#">Landscaping</a></li>
+          <li><span class="footer-link-static">Custom Construction</span></li>
+          <li><span class="footer-link-static">Architectural Design</span></li>
+          <li><span class="footer-link-static">Interior Design</span></li>
+          <li><span class="footer-link-static">Smart Home</span></li>
+          <li><span class="footer-link-static">Landscaping</span></li>
         </ul>
       </div>
       <div>
@@ -1880,6 +1950,15 @@
   </footer>
 
   <script>
+    // ── Phone copy button ──
+    function copyPhone(btn) {
+      const number = '(310) 555-0192';
+      navigator.clipboard.writeText(number).then(() => {
+        btn.classList.add('copied');
+        setTimeout(() => btn.classList.remove('copied'), 2000);
+      });
+    }
+
     // ── Nav scroll behavior ──
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
