@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AR Homes — Custom Home Builder</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --green-deepest: #0e1a10;
@@ -23,14 +25,14 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Inter', sans-serif;
       background: var(--green-deepest);
       color: var(--cream);
       overflow-x: hidden;
     }
 
     h1, h2, h3 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
     }
 
     /* Noise texture overlay */
@@ -62,6 +64,14 @@
     .delay-3 { animation-delay: 0.45s; opacity: 0; }
     .delay-4 { animation-delay: 0.6s; opacity: 0; }
 
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
     /* Navigation */
     nav {
       position: fixed;
@@ -84,7 +94,7 @@
     }
 
     .nav-logo {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 24px;
       font-weight: 600;
       color: var(--gold-light);
@@ -123,23 +133,53 @@
     .nav-links a:hover { color: var(--gold-light); }
     .nav-links a:hover::after { width: 100%; }
 
+    /* ── Liquid Glass CTA ── */
     .nav-cta {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--green-deepest);
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
-      padding: 10px 24px;
+      color: var(--gold-light);
       text-decoration: none;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 4px 20px rgba(201,169,110,0.3);
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 26px;
+      border-radius: 9999px;
+      border: none;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
     }
-    .nav-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(201,169,110,0.45);
+    .nav-cta:hover { transform: scale(1.07); color: var(--gold-light); }
+    .nav-cta:active { transform: scale(0.95); }
+    .nav-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: rgba(201,169,110,0.18);
+      backdrop-filter: blur(12px) saturate(1.4);
+      -webkit-backdrop-filter: blur(12px) saturate(1.4);
+      z-index: -1;
+      transition: background 0.3s ease;
     }
-    .nav-cta:active { transform: translateY(0); }
+    .nav-cta:hover::before { background: rgba(201,169,110,0.32); }
+    .nav-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 55%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.22),
+        inset 0 -1px 0 rgba(0,0,0,0.12),
+        0 0 0 1px rgba(201,169,110,0.4),
+        0 4px 16px rgba(201,169,110,0.22);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .nav-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
     /* Hero */
     .hero {
@@ -226,18 +266,50 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--green-deepest);
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
-      padding: 16px 36px;
+      color: var(--gold-light);
       text-decoration: none;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-      box-shadow: 0 4px 24px rgba(201,169,110,0.35), 0 1px 0 rgba(255,255,255,0.15) inset;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 17px 40px;
+      border-radius: 9999px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
     }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 36px rgba(201,169,110,0.5), 0 1px 0 rgba(255,255,255,0.15) inset;
+    .btn-primary:hover { transform: scale(1.06); }
+    .btn-primary:active { transform: scale(0.95); }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: rgba(201,169,110,0.32);
+      backdrop-filter: blur(16px) saturate(1.5);
+      -webkit-backdrop-filter: blur(16px) saturate(1.5);
+      z-index: -1;
+      transition: background 0.3s ease;
     }
-    .btn-primary:active { transform: translateY(-1px); }
+    .btn-primary:hover::before { background: rgba(201,169,110,0.48); }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 55%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.3),
+        inset 0 -1px 0 rgba(0,0,0,0.12),
+        0 0 0 1px rgba(201,169,110,0.45),
+        0 4px 20px rgba(201,169,110,0.28),
+        0 0 40px rgba(201,169,110,0.12);
+      pointer-events: none;
+      z-index: 1;
+    }
 
     .btn-ghost {
       font-size: 11px;
@@ -245,15 +317,47 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--cream);
-      border: 1px solid rgba(242,237,230,0.25);
-      padding: 15px 32px;
       text-decoration: none;
-      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 34px;
+      border-radius: 9999px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), color 0.3s ease;
     }
-    .btn-ghost:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-      background: rgba(201,169,110,0.06);
+    .btn-ghost:hover { transform: scale(1.06); color: var(--gold-light); }
+    .btn-ghost:active { transform: scale(0.95); }
+    .btn-ghost::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      z-index: -1;
+      transition: background 0.3s ease;
+    }
+    .btn-ghost:hover::before { background: rgba(201,169,110,0.1); }
+    .btn-ghost::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 55%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.2),
+        inset 0 -1px 0 rgba(0,0,0,0.08),
+        0 0 0 1px rgba(255,255,255,0.18),
+        0 4px 16px rgba(0,0,0,0.22);
+      pointer-events: none;
+      z-index: 1;
     }
     .btn-ghost:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
@@ -274,7 +378,7 @@
     }
     .stat-item:last-child { border-right: none; }
     .stat-number {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 52px;
       font-weight: 600;
       color: var(--gold);
@@ -388,7 +492,7 @@
       z-index: 10;
     }
     .about-badge-num {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 36px;
       font-weight: 600;
       color: var(--green-deepest);
@@ -505,7 +609,7 @@
       border-color: var(--gold);
     }
     .step-number {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 24px;
       font-weight: 600;
       color: var(--gold);
@@ -590,7 +694,7 @@
       background: var(--gold);
     }
     .home-name {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 26px;
       font-weight: 500;
       color: var(--cream);
@@ -684,7 +788,7 @@
       stroke-width: 1.5;
     }
     .service-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 26px;
       font-weight: 500;
       color: var(--cream);
@@ -725,7 +829,7 @@
     }
     .testimonials-section::before {
       content: '"';
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 400px;
       color: rgba(201,169,110,0.04);
       position: absolute;
@@ -762,7 +866,7 @@
       stroke: none;
     }
     .testimonial-quote {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 20px;
       font-weight: 400;
       font-style: italic;
@@ -839,44 +943,61 @@
     }
     .cta-left .section-title { max-width: 480px; }
     .cta-left .section-body { margin-bottom: 36px; }
-    /* Golden phone button */
+    /* Liquid glass phone button */
     .cta-phone-btn {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      padding: 15px 30px;
-      background: linear-gradient(135deg, #c9a96e 0%, #e8c97e 50%, #c9a96e 100%);
-      background-size: 200% 200%;
-      color: #0e1a10;
-      font-family: 'Montserrat', sans-serif;
+      gap: 12px;
+      padding: 17px 34px;
+      color: var(--gold-light);
+      font-family: 'Inter', sans-serif;
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       border: none;
+      border-radius: 9999px;
       cursor: pointer;
       position: relative;
-      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
-                  box-shadow 0.25s ease,
-                  background-position 0.4s ease;
-      box-shadow: 0 4px 20px rgba(201,169,110,0.25);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
     }
-    .cta-phone-btn:hover {
-      transform: translateY(-3px);
-      background-position: right center;
+    .cta-phone-btn:hover { transform: scale(1.05); }
+    .cta-phone-btn:active { transform: scale(0.96); }
+    .cta-phone-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: rgba(201,169,110,0.28);
+      backdrop-filter: blur(16px) saturate(1.5);
+      -webkit-backdrop-filter: blur(16px) saturate(1.5);
+      z-index: -1;
+      transition: background 0.3s ease;
+    }
+    .cta-phone-btn:hover::before { background: rgba(201,169,110,0.42); }
+    .cta-phone-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 55%);
       box-shadow:
-        0 0 0 1px rgba(201,169,110,0.6),
-        0 0 18px rgba(201,169,110,0.55),
-        0 0 40px rgba(201,169,110,0.28),
-        0 8px 30px rgba(201,169,110,0.35);
+        inset 0 1px 0 rgba(255,255,255,0.28),
+        inset 0 -1px 0 rgba(0,0,0,0.12),
+        0 0 0 1px rgba(201,169,110,0.42),
+        0 4px 24px rgba(201,169,110,0.25),
+        0 0 48px rgba(201,169,110,0.1);
+      pointer-events: none;
+      z-index: 1;
     }
-    .cta-phone-btn:active { transform: translateY(-1px); }
     .cta-phone-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
       fill: none;
-      stroke: #0e1a10;
+      stroke: var(--gold-light);
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -887,12 +1008,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #a8845a 0%, #c9a96e 100%);
+      border-radius: 9999px;
+      background: rgba(201,169,110,0.92);
+      backdrop-filter: blur(16px) saturate(1.5);
+      -webkit-backdrop-filter: blur(16px) saturate(1.5);
+      color: var(--green-deepest);
       font-size: 13px;
+      font-weight: 700;
       letter-spacing: 0.06em;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.25s ease;
+      z-index: 2;
     }
     .cta-phone-btn.copied .copy-feedback { opacity: 1; }
     .cta-right {
@@ -916,7 +1043,7 @@
       background: rgba(255,255,255,0.04);
       border: 1px solid rgba(201,169,110,0.18);
       padding: 14px 20px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 13px;
       color: var(--cream);
       outline: none;
@@ -959,7 +1086,7 @@
       max-width: 280px;
     }
     .footer-logo {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 28px;
       font-weight: 600;
       color: var(--gold-light);
@@ -988,7 +1115,7 @@
     }
     .footer-links a:hover { color: var(--gold-light); }
     .footer-link-static {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 14px;
       color: rgba(242,237,230,0.5);
       transition: color 0.25s ease;
@@ -1228,7 +1355,7 @@
       fill: var(--gold); stroke: none;
     }
     .shuffle-quote {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 17px;
       font-style: italic;
       font-weight: 400;
@@ -1306,7 +1433,7 @@
       gap: 8px;
     }
     .showcase-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 26px;
       font-weight: 500;
       color: var(--cream);
@@ -1344,7 +1471,7 @@
     .showcase-item:hover .showcase-desc { color: rgba(242,237,230,0.65); }
     .showcase-tag {
       font-size: 9px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -1507,7 +1634,7 @@
 
   <!-- About -->
   <section class="about-section" id="about">
-    <div class="about-image-grid">
+    <div class="about-image-grid reveal">
       <div class="about-img-main">
         <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=85&fit=crop" alt="Custom luxury home exterior" />
       </div>
@@ -1522,7 +1649,7 @@
         </div>
       </div>
     </div>
-    <div>
+    <div class="reveal">
       <p class="section-eyebrow">Who We Are</p>
       <h2 class="section-title">Built on Integrity,<br><em>Finished with Pride</em></h2>
       <p class="section-body">AR Homes has been the trusted name in custom home construction for over two decades. We don't just build houses — we create the backdrop for life's most meaningful moments, with craftsmanship that endures and design that inspires.</p>
@@ -1560,14 +1687,14 @@
 
   <!-- Process -->
   <section class="process-section" id="process">
-    <div class="process-header">
+    <div class="process-header reveal">
       <div>
         <p class="section-eyebrow">How It Works</p>
         <h2 class="section-title">Your Home,<br><em>Our Process</em></h2>
       </div>
       <p class="section-body">From the first conversation to the day we hand you the keys, our streamlined four-step process makes building your dream home clear, collaborative, and stress-free.</p>
     </div>
-    <div class="process-steps">
+    <div class="process-steps reveal">
       <div class="process-step">
         <div class="step-number-wrap"><span class="step-number">01</span></div>
         <div class="step-title">Consultation</div>
@@ -1591,7 +1718,7 @@
     </div>
 
     <!-- Before / After Drag Slider -->
-    <div class="ba-wrap">
+    <div class="ba-wrap reveal">
       <div class="ba-slider" id="baSlider">
         <!-- After: finished luxury home -->
         <div class="ba-after">
@@ -1621,13 +1748,13 @@
 
   <!-- Featured Homes -->
   <section class="homes-section" id="homes">
-    <div class="homes-header">
+    <div class="homes-header reveal">
       <div>
         <p class="section-eyebrow">Portfolio</p>
         <h2 class="section-title">Featured <em>Residences</em></h2>
       </div>
     </div>
-    <div class="homes-grid">
+    <div class="homes-grid reveal">
       <div class="home-card">
         <img src="https://placehold.co/800x720/1a2b1e/c9a96e?text=Signature+Estate" alt="Signature Estate" />
         <div class="home-card-overlay"></div>
@@ -1693,7 +1820,7 @@
 
   <!-- Services / Project Showcase -->
   <section class="services-section" id="services">
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:end; margin-bottom:0;">
+    <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:end; margin-bottom:0;">
       <div>
         <p class="section-eyebrow">What We Offer</p>
         <h2 class="section-title">Every Aspect of<br><em>Your Build, Covered</em></h2>
@@ -1701,7 +1828,7 @@
       <p class="section-body">From initial land assessment through final landscaping, AR Homes provides a complete building experience under one roof — hover to explore each service.</p>
     </div>
 
-    <div class="services-showcase" id="servicesShowcase">
+    <div class="services-showcase reveal" id="servicesShowcase">
 
       <a href="#contact" class="showcase-item" data-svc="0">
         <div class="showcase-item-bg"></div>
@@ -1791,13 +1918,13 @@
 
   <!-- Testimonials / Shuffle Cards -->
   <section class="testimonials-section" id="testimonials">
-    <div style="text-align:center; max-width:640px; margin:0 auto;">
+    <div class="reveal" style="text-align:center; max-width:640px; margin:0 auto;">
       <p class="section-eyebrow" style="justify-content:center;">Client Stories</p>
       <h2 class="section-title" style="margin:0 auto 16px;">What Our Homeowners <em>Say</em></h2>
       <p class="section-body" style="margin:0 auto;">Every home has a story. Drag the card to hear from the next family.</p>
     </div>
 
-    <div class="shuffle-outer">
+    <div class="shuffle-outer reveal">
       <div class="shuffle-deck" id="shuffleDeck">
 
         <!-- Card 0 -->
@@ -1861,7 +1988,7 @@
     </div>
 
     <!-- Left: heading + phone CTA -->
-    <div class="cta-left">
+    <div class="cta-left reveal">
       <p class="section-eyebrow">Get Started</p>
       <h2 class="section-title">Ready to Build<br>Your Dream <em>Home?</em></h2>
       <p class="section-body">Tell us about your project. Our team will reach out within 24 hours to schedule your complimentary consultation.</p>
@@ -1873,7 +2000,7 @@
     </div>
 
     <!-- Right: contact form -->
-    <div class="cta-right">
+    <div class="cta-right reveal">
       <form class="cta-form" onsubmit="return false;">
         <div class="cta-form-row">
           <input type="text" placeholder="First Name" />
@@ -1895,7 +2022,7 @@
 
   <!-- Footer -->
   <footer>
-    <div class="footer-grid">
+    <div class="footer-grid reveal">
       <div class="footer-brand">
         <div class="footer-logo">AR<span>.</span>Homes</div>
         <p>Crafting extraordinary custom residences since 2001. Where your vision becomes a home that stands for generations.</p>
@@ -1950,6 +2077,17 @@
   </footer>
 
   <script>
+    // ── Scroll reveal ──
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
     // ── Phone copy button ──
     function copyPhone(btn) {
       const number = '(310) 555-0192';
